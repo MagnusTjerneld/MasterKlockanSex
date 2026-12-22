@@ -9,6 +9,7 @@ Teknikövning: ett rum i ett peka-och-klicka-äventyr, från prompt till spelbar
 - `tools/fetch.py` hämtar genereringar, `tools/names.json` kopplar id till filnamn.
 - `tools/build.py` skär sprites, gör musikloopen och skriver `game/js/meta.js`.
 - `tools/ui.py` gör knappark och appikoner.
+- `tools/og.py` gör länkbilden för Facebook med flera.
 - `tools/stamp.py` ger service workern version och fillista vid publicering.
 - `tools/test_pwa.py` testar telefonläge, fullskärm och offline.
 - `tools/play.py` spelar igenom hela pusslet i Chrome, liggande och stående.
