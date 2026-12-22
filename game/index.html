@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Master klockan sex</title>
+<meta name="claude:search" content="Ett kort peka-och-klicka-äventyr på svenska i ett enda målat rum, en inspelningsstudio på natten. Spelaren styr producenten Vera, plockar upp föremål, pratar med teknikern Tord och får igång en bandspelare. Röster, musik och inventarie. Liknar klassiska point and click adventure games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Alegreya+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#140b10;--ink:#ffe9c4;--amber:#f0a63c;--wood:#4a1f1a;--teal:#2d5f63}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+#stage{position:relative;overflow:hidden;touch-action:manipulation}
+canvas{display:block}
+#sub{position:absolute;transform:translateX(-50%);width:max-content;max-width:min(92%,520px);text-align:center;font-weight:800;font-size:clamp(17px,2.3vw,26px);line-height:1.2;pointer-events:none;text-shadow:0 0 4px #000,0 2px 3px #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000}
+#sub.vera{color:#ffd27a}#sub.tord{color:#b9d99a}
+#panel{width:100%;max-width:1280px;background:var(--wood);border-top:3px solid #7a3a28;padding:6px 10px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+#label{grid-column:1/-1;text-align:center;font-weight:700;min-height:1.4em}
+#inv{display:flex;gap:8px;min-height:60px}
+#inv button{width:60px;height:60px;border-radius:10px;border:2px solid #8a4a34;background:#2a1013 url(assets/items.png) 0 50%/300% 100% no-repeat;cursor:pointer}
+#inv button[aria-pressed=true]{border-color:var(--amber);background-color:#5c2c1c}
+#inv .fresh{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}}
+.tools{display:flex;gap:6px}
+.tools button{min-height:44px;padding:0 12px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:700 16px "Alegreya Sans",system-ui,sans-serif;cursor:pointer}
+.tools [aria-pressed=true]{text-decoration:line-through;opacity:.75}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.over{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:linear-gradient(#140b1066,#140b10d9),url(assets/bg.jpg) center/cover}
+.over h1,.over h2{margin:0;font:400 clamp(38px,9vw,76px)/1.05 Chango,"Alegreya Sans",sans-serif;color:var(--amber);text-shadow:0 4px 0 #4a1f1a,0 8px 20px #000;text-wrap:balance}
+.over p{margin:0;max-width:30em;font-size:19px;text-shadow:0 1px 4px #000}
+.over button{min-height:54px;padding:0 34px;border:0;border-radius:14px;background:#c8402f;color:#fff;font:800 21px "Alegreya Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #6e1d16}
+#end{background:linear-gradient(#140b1033,#140b10a6)}
+#load{width:min(260px,70vw);height:10px;border-radius:5px;background:#0009;overflow:hidden}#bar{height:100%;width:0;background:var(--amber)}
+@media(max-height:480px){#label{grid-column:1;grid-row:1;text-align:left}#panel{grid-template-columns:minmax(0,1fr) auto auto;padding:4px 10px}#inv{min-height:48px}#inv button{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="sub" aria-live="polite" hidden></div></div>
+<div id="panel">
+  <div id="label">&nbsp;</div>
+  <div id="inv"></div>
+  <div class="tools"><button id="show">Visa</button><button id="hint">Tips</button><button id="mute" aria-pressed="false">Ljud</button></div>
+</div>
+<div class="over" id="title">
+  <h1>Master klockan sex</h1>
+  <p>En studio, en natt, en bandspelare som vägrar.</p>
+  <div id="load"><div id="bar"></div></div>
+  <button id="play" hidden>Spela</button>
+</div>
+<div class="over" id="end" hidden>
+  <h2>Bandet rullar</h2>
+  <p>Mastern hann i tid. Brödrosten blev aldrig sig lik.</p>
+  <button id="again">Spela igen</button>
+</div>
+<script src="js/phaser.min.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/room.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
