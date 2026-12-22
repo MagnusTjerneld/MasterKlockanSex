@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <title>Master klockan sex</title>
 <meta name="claude:search" content="Ett kort peka-och-klicka-äventyr på svenska i ett enda målat rum, en inspelningsstudio på natten. Spelaren styr producenten Vera, plockar upp föremål, pratar med teknikern Tord och får igång en bandspelare. Röster, musik och inventarie. Liknar klassiska point and click adventure games.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Alegreya+Sans:wght@500;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#140b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
+@font-face{font-family:Chango;src:url(assets/fonts/chango-latin-400-normal.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/fonts/alegreya-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(assets/fonts/alegreya-sans-latin-700-normal.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(assets/fonts/alegreya-sans-latin-800-normal.woff2)}
 :root{color-scheme:dark;--bg:#140b10;--ink:#ffe9c4;--amber:#f0a63c;--wood:#4a1f1a;--teal:#2d5f63}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -17,39 +26,53 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Alegreya 
 canvas{display:block}
 #sub{position:absolute;transform:translateX(-50%);width:max-content;max-width:min(92%,520px);text-align:center;font-weight:800;font-size:clamp(17px,2.3vw,26px);line-height:1.2;pointer-events:none;text-shadow:0 0 4px #000,0 2px 3px #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000}
 #sub.vera{color:#ffd27a}#sub.tord{color:#b9d99a}
-#panel{width:100%;max-width:1280px;background:var(--wood);border-top:3px solid #7a3a28;padding:6px 10px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+#panel{width:100%;max-width:1280px;background:linear-gradient(#6b2f20,#3b1712 14%,#2c100e);border-top:3px solid #b98a45;box-shadow:inset 0 2px 0 #00000080;padding:6px 12px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 #label{grid-column:1/-1;text-align:center;font-weight:700;min-height:1.4em}
 #inv{display:flex;gap:8px;min-height:60px}
-#inv button{width:60px;height:60px;border-radius:10px;border:2px solid #8a4a34;background:#2a1013 url(assets/items.png) 0 50%/300% 100% no-repeat;cursor:pointer}
-#inv button[aria-pressed=true]{border-color:var(--amber);background-color:#5c2c1c}
+#inv button{width:60px;height:60px;border-radius:12px;border:2px solid #b98a45;background:#1d0a0b url(assets/items.png) 0 50%/300% 100% no-repeat;box-shadow:inset 0 2px 8px #000,0 1px 0 #ffdf9a40;cursor:pointer}
+#inv button[aria-pressed=true]{border-color:#ffd27a;background-color:#7a3d1c;box-shadow:0 0 14px #f0a63c}
 #inv .fresh{animation:pop .5s}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}}
-.tools{display:flex;gap:6px}
-.tools button{min-height:44px;padding:0 12px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:700 16px "Alegreya Sans",system-ui,sans-serif;cursor:pointer}
-.tools [aria-pressed=true]{text-decoration:line-through;opacity:.75}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tools{display:flex;gap:8px}
+.tools button{width:60px;height:60px;padding:0;border:0;border-radius:50%;background:url(assets/buttons.png) 0 0/400% 100% no-repeat;cursor:pointer;transition:transform .08s,filter .15s}
+#show{background-position:0 0}#hint{background-position:33.333% 0}#mute{background-position:66.667% 0}#full{background-position:100% 0}
+.tools button:hover{filter:brightness(1.12)}.tools button:active{transform:scale(.92);filter:brightness(1.3)}
+.tools #mute[aria-pressed=true]{filter:brightness(.42) saturate(.5)}
+button:focus-visible{outline:3px solid #ffe9c4;outline-offset:2px}
 .over{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:linear-gradient(#140b1066,#140b10d9),url(assets/bg.jpg) center/cover}
 .over h1,.over h2{margin:0;font:400 clamp(38px,9vw,76px)/1.05 Chango,"Alegreya Sans",sans-serif;color:var(--amber);text-shadow:0 4px 0 #4a1f1a,0 8px 20px #000;text-wrap:balance}
 .over p{margin:0;max-width:30em;font-size:19px;text-shadow:0 1px 4px #000}
-.over button{min-height:54px;padding:0 34px;border:0;border-radius:14px;background:#c8402f;color:#fff;font:800 21px "Alegreya Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #6e1d16}
+.over{z-index:5}
+.over .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.over button{min-height:54px;padding:0 34px;border:0;border-radius:14px;background:#c8402f;color:#fff;font:800 21px "Alegreya Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 2px #b98a45,0 5px 0 2px #6e1d16}
 #end{background:linear-gradient(#140b1033,#140b10a6)}
+#install{background:#3b1712;box-shadow:0 0 0 2px #b98a45}
 #load{width:min(260px,70vw);height:10px;border-radius:5px;background:#0009;overflow:hidden}#bar{height:100%;width:0;background:var(--amber)}
-@media(max-height:480px){#label{grid-column:1;grid-row:1;text-align:left}#panel{grid-template-columns:minmax(0,1fr) auto auto;padding:4px 10px}#inv{min-height:48px}#inv button{width:48px;height:48px}}
+@media(max-width:480px){#inv{gap:5px}#inv button{width:52px;height:52px;flex:none}.tools{gap:5px}.tools button{width:50px;height:50px}}
+/* Liggande telefon: rummet får hela höjden, föremål till vänster och knappar till höger */
+@media(max-height:520px) and (orientation:landscape){
+#panel{display:contents}
+#inv,.tools{position:fixed;top:0;bottom:0;width:76px;flex-direction:column;justify-content:center;align-items:center;z-index:2}
+#inv{left:env(safe-area-inset-left)}.tools{right:env(safe-area-inset-right)}
+#label{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);z-index:2;min-height:0;padding:2px 14px;border-radius:12px;background:#140b10b3;pointer-events:none}
+#label.empty{visibility:hidden}
+.over{gap:8px}.over h1,.over h2{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="stage"><div id="sub" aria-live="polite" hidden></div></div>
 <div id="panel">
-  <div id="label">&nbsp;</div>
+  <div id="label" class="empty">&nbsp;</div>
   <div id="inv"></div>
-  <div class="tools"><button id="show">Visa</button><button id="hint">Tips</button><button id="mute" aria-pressed="false">Ljud</button></div>
+  <div class="tools"><button id="show" aria-label="Visa vad som går att trycka på" title="Visa"></button><button id="hint" aria-label="Tips" title="Tips"></button><button id="mute" aria-label="Stäng av ljudet" title="Ljud" aria-pressed="false"></button><button id="full" aria-label="Fullskärm" title="Fullskärm"></button></div>
 </div>
 <div class="over" id="title">
   <h1>Master klockan sex</h1>
   <p>En studio, en natt, en bandspelare som vägrar.</p>
   <div id="load"><div id="bar"></div></div>
-  <button id="play" hidden>Spela</button>
+  <p id="turn" hidden>Vänd telefonen på sidan för större bild.</p>
+  <div class="row"><button id="play" hidden>Spela</button><button id="install" hidden>Installera</button></div>
 </div>
 <div class="over" id="end" hidden>
   <h2>Bandet rullar</h2>

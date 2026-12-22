@@ -195,7 +195,7 @@ class Room extends Phaser.Scene {
 }
 
 /* ---------- gränssnitt ---------- */
-function label(t) { $('label').textContent = t || ' '; }
+function label(t) { $('label').textContent = t || '\u00a0'; $('label').className = t ? '' : 'empty'; }
 function select(i) { state.sel = i; document.querySelectorAll('#inv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === i)); if (i) label(`Använd ${ITEMS[i].name.toLowerCase()} på …`); }
 function drawInv(fresh) {
   $('inv').replaceChildren(...state.inv.map(i => {
@@ -207,8 +207,9 @@ function drawInv(fresh) {
     return b;
   }));
 }
+const sideways = matchMedia('(max-height:520px) and (orientation:landscape)');
 function layout() {
-  const bar = $('panel').offsetHeight, w = innerWidth, h = innerHeight - bar;
+  const side = sideways.matches, w = innerWidth - (side ? 160 : 0), h = innerHeight - (side ? 0 : $('panel').offsetHeight);
   let sw, sh;
   if (w / h >= W / H) { sh = h; sw = h * W / H; } else { sw = w; sh = Math.max(w * H / W, Math.min(h, w * 1.5)); }
   $('stage').style.width = sw + 'px'; $('stage').style.height = sh + 'px';
@@ -231,9 +232,34 @@ function music(vol, sec) {
 }
 $('play').onclick = async () => {
   $('title').hidden = true; state.started = true;
-  try { await scene.sound.context?.resume(); } catch {}
+  const audio = scene.sound.context?.resume(); // före fullskärm, båda kräver själva trycket
+  if (touch) await fullscreen(true);
+  try { await audio; } catch {}
   music(.1, 2); state.busy = true; await wait(500); await scene.say('v_intro'); state.busy = false;
 };
+/* ---------- fullskärm och installation ---------- */
+const touch = matchMedia('(pointer:coarse)').matches, installed = matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches;
+const canFull = !!document.documentElement.requestFullscreen && document.fullscreenEnabled;
+async function fullscreen(on) {
+  try {
+    if (!on) { if (document.fullscreenElement) await document.exitFullscreen(); return; }
+    if (canFull && !document.fullscreenElement && !installed) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    await screen.orientation.lock('landscape'); // Android; iPhone saknar stöd och hamnar i catch
+  } catch {}
+}
+$('full').hidden = !canFull || installed;
+$('full').onclick = () => fullscreen(!document.fullscreenElement);
+$('turn').hidden = !(touch && !canFull && innerHeight > innerWidth);
+let prompt;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install').onclick = async () => { $('install').hidden = true; await prompt?.prompt(); };
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const had = navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Ny version hämtad: ladda om, men aldrig mitt i ett spel
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !state.started) location.reload(); });
+}
 let muted = false;
 $('mute').onclick = e => { muted = !muted; scene.sound.mute = muted; e.currentTarget.setAttribute('aria-pressed', muted); };
 $('hint').onclick = () => { if (!state.busy) label(pick(R.hints).text); };

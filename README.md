@@ -8,6 +8,9 @@ Teknikövning: ett rum i ett peka-och-klicka-äventyr, från prompt till spelbar
 - `raw/` är originalen från ElevenLabs (bilder: gpt-image-2.6-sunburst, röster: eleven_v4, musik: eleven_music_v2_5).
 - `tools/fetch.py` hämtar genereringar, `tools/names.json` kopplar id till filnamn.
 - `tools/build.py` skär sprites, gör musikloopen och skriver `game/js/meta.js`.
+- `tools/ui.py` gör knappark och appikoner.
+- `tools/stamp.py` ger service workern version och fillista vid publicering.
+- `tools/test_pwa.py` testar telefonläge, fullskärm och offline.
 - `tools/play.py` spelar igenom hela pusslet i Chrome, liggande och stående.
 
 Provkör lokalt: `python3 -m http.server -d game`
@@ -20,5 +23,6 @@ Provkör lokalt: `python3 -m http.server -d game`
 ## Kända begränsningar
 
 - Golvet måste vara konvext, det finns ingen vägsökning runt hinder.
+- Fullskärm med låst liggande läge kräver Android. På iPhone får man vända telefonen själv.
 - Vera har bara sidoprofil, så hon går i profil även inåt och utåt i bild.
 - Munnen växlar mellan öppen och stängd, det är ingen riktig läppsynk.
